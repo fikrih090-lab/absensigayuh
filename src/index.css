@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 text-slate-800 antialiased font-sans selection:bg-indigo-500/20 selection:text-indigo-900;
+  }
+  .dark body {
+    @apply bg-slate-950 text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200;
+  }
+}
+
+/* Custom premium scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #E2E8F0;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* Glass effect specifically for header */
+.glass-header {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+}
+.dark .glass-header {
+  background: rgba(15, 23, 42, 0.7);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+}
+
+/* Premium shadows & focus transitions */
+.smooth-transition {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Premium Dashboard Card styling */
+.premium-card {
+  @apply bg-white border border-[#E5E7EB] shadow-sm rounded-premium smooth-transition;
+}
+.dark .premium-card {
+  @apply bg-slate-900 border-slate-800 shadow-md;
+}
+.premium-card:hover {
+  @apply border-indigo-200 shadow-md;
+}
+.dark .premium-card:hover {
+  @apply border-indigo-500/50 shadow-lg shadow-indigo-950/20;
+}
+
+/* AI Camera Scan Lines & Animations */
+@keyframes laser-scan {
+  0% {
+    top: 5%;
+  }
+  50% {
+    top: 95%;
+  }
+  100% {
+    top: 5%;
+  }
+}
+
+.animate-laser {
+  animation: laser-scan 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+  50% {
+    transform: scale(1.02);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(0.95);
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.5s infinite ease-in-out;
+}
+
+/* Green Checkmark Bounce */
+@keyframes checkmark-bounce {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-check-bounce {
+  animation: checkmark-bounce 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+/* Fade in page view transitions */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Grid overlay pattern */
+.grid-dots {
+  background-image: radial-gradient(#CBD5E1 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.dark .grid-dots {
+  background-image: radial-gradient(#334155 1px, transparent 1px);
+}
+
+/* Corner markers for Face Bounding Box */
+.corner-tl {
+  border-top: 3px solid #10B981;
+  border-left: 3px solid #10B981;
+  border-top-left-radius: 8px;
+}
+.corner-tr {
+  border-top: 3px solid #10B981;
+  border-right: 3px solid #10B981;
+  border-top-right-radius: 8px;
+}
+.corner-bl {
+  border-bottom: 3px solid #10B981;
+  border-left: 3px solid #10B981;
+  border-bottom-left-radius: 8px;
+}
+.corner-br {
+  border-bottom: 3px solid #10B981;
+  border-right: 3px solid #10B981;
+  border-bottom-right-radius: 8px;
+}
+
+/* Custom switch animations */
+.transition-transform {
+  transition-property: transform;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
